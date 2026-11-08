@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRIPGO — Sayohat platformasi</title>
+
+<style>
+:root {
+  --dark: #0d3d31;
+  --green: #176044;
+  --accent: #27a85b;
+  --bg: #f5f7f5;
+  --text: #17211d;
+  --muted: #718078;
+  --white: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 220px;
+  padding: 25px 14px;
+  background: var(--dark);
+  color: white;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  padding: 10px;
+  margin-bottom: 30px;
+}
+
+.logo span {
+  color: #35c879;
+}
+
+.nav button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 5px 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: white;
+  text-align: left;
+}
+
+.nav button:hover,
+.nav button.active {
+  background: var(--accent);
+}
+
+.main {
+  margin-left: 220px;
+  padding: 22px;
+}
+
+.topbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.topbar input {
+  flex: 1;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 25px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.hero {
+  position: relative;
+  min-height: 330px;
+  border-radius: 17px;
+  overflow: hidden;
+  background: #234d3c;
+}
+
+.hero img {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+  position: absolute;
+}
+
+.hero-content {
+  position: relative;
+  padding: 35px;
+  color: white;
+  background: linear-gradient(90deg, #0009, transparent);
+  min-height: 330px;
+}
+
+.hero h1 {
+  max-width: 500px;
+  font-size: 38px;
+}
+
+.btn {
+  background: var(--accent);
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 17px;
+  font-weight: bold;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 28px 0 15px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.card {
+  background: white;
+  border-radius: 13px;
+  overflow: hidden;
+  border: 1px solid #e5ebe7;
+}
+
+.card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 14px;
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.price {
+  color: var(--green);
+  font-weight: bold;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.category {
+  position: relative;
+  height: 120px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.category img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.category span {
+  position: absolute;
+  bottom: 10px;
+  left: 5px;
+  right: 5px;
+  color: white;
+  text-align: center;
+  font-weight: bold;
+  text-shadow: 1px 1px 4px black;
+}
+
+.form-box {
+  background: white;
+  padding: 20px;
+  border-radius: 13px;
+  margin-bottom: 20px;
+}
+
+.form-box input,
+.form-box textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.offer {
+  background: white;
+  padding: 17px;
+  border-radius: 12px;
+  margin: 12px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.vote {
+  background: #e9f4ec;
+  border: 0;
+  color: var(--green);
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #0008;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.modal-content input,
+.modal-content select {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+@media(max-width:850px) {
+  .sidebar {
+    width: 75px;
+    padding: 15px 7px;
+  }
+
+  .logo {
+    font-size: 13px;
+    padding: 5px;
+  }
+
+  .nav button {
+    font-size: 0;
+    text-align: center;
+  }
+
+  .main {
+    margin-left: 75px;
+    padding: 12px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .categories {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width:500px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 27px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+  <div class="logo">▲ TRIP<span>GO</span></div>
+
+  <nav class="nav">
+    <button class="active" onclick="showPage('home',this)">⌂ Bosh sahifa</button>
+    <button onclick="showPage('trips',this)">⌖ Sayohatlar</button>
+    <button onclick="showPage('offers',this)">✦ Takliflar</button>
+    <button onclick="showPage('albums',this)">▧ Albomlar</button>
+    <button onclick="showPage('market',this)">▣ Market</button>
+    <button onclick="showPage('profile',this)">♙ Profilim</button>
+  </nav>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+  <input id="search" placeholder="Sayohat yoki mahsulot qidirish...">
+  <button class="btn" onclick="showPage('profile')">Profil</button>
+</header>
+
+<!-- BOSH SAHIFA -->
+<section id="home" class="page active">
+
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1200" alt="Tog' va ko'l">
+    <div class="hero-content">
+      <h1>Chimyon tog‘lari va Charvoq ko‘li</h1>
+      <p>Tabiat bag‘rida unutilmas sayohat!</p>
+      <p>15-noyabr · 250 000 so‘m</p>
+      <button class="btn" onclick="booking('Chimyon va Charvoq')">
+        Sayohatga yozilish
+      </button>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <h2>Yo‘nalishlar</h2>
+  </div>
+
+  <div class="categories">
+    <div class="category">
+      <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400">
+      <span>Tog‘ sayohatlari</span>
+    </div>
+
+    <div class="category">
+      <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=400">
+      <span>Ko‘l va suv havzalari</span>
+    </div>
+
+    <div class="category">
+      <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=400">
+      <span>Tabiat qo‘ynida dam</span>
+    </div>
+
+    <div class="category">
+      <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=400">
+      <span>Piknik va sarguzasht</span>
+    </div>
+
+    <div class="category">
+      <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=400">
+      <span>Tarixiy joylar</span>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <h2>Yaqinlashayotgan sayohatlar</h2>
+    <button class="btn" onclick="showPage('trips')">Barchasi</button>
+  </div>
+
+  <div class="grid" id="homeTrips"></div>
+
+</section>
+
+<!-- SAYOHATLAR -->
+<section id="trips" class="page">
+
+  <div class="section-title">
+    <h2>Barcha sayohatlar</h2>
+  </div>
+
+  <div class="grid" id="tripList"></div>
+
+</section>
+
+<!-- TAKLIFLAR -->
+<section id="offers" class="page">
+
+  <h2>Sayohat takliflari</h2>
+  <p>Yangi yo‘nalish taklif qiling. Boshqa sayohatchilar ham ovoz berishlari mumkin.</p>
+
+  <div class="form-box">
+    <h3>Yangi taklif yuborish</h3>
+    <input id="offerName" placeholder="Yo‘nalish nomi">
+    <textarea id="offerDesc" placeholder="Taklifingiz haqida yozing"></textarea>
+    <button class="btn" onclick="addOffer()">Taklifni yuborish</button>
+  </div>
+
+  <div id="offerList"></div>
+
+</section>
+
+<!-- ALBOMLAR -->
+<section id="albums" class="page">
+
+  <h2>Sayohat albomlari</h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600">
+      <div class="card-content">
+        <h3>Chimyon sarguzashti</h3>
+        <p>📍 Chimyon · 15.10.2026</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600">
+      <div class="card-content">
+        <h3>Charvoq go‘zalligi</h3>
+        <p>📍 Chorvoq · 02.10.2026</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=600">
+      <div class="card-content">
+        <h3>Zomin manzaralari</h3>
+        <p>📍 Zomin · 21.09.2026</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MARKET -->
+<section id="market" class="page">
+
+  <h2>Sayohat Market</h2>
+  <p>Sayohat uchun kerakli mahsulotlar.</p>
+
+  <div class="grid" id="products"></div>
+
+</section>
+
+<!-- PROFIL -->
+<section id="profile" class="page">
+
+  <h2>Mening profilim</h2>
+
+  <div class="form-box">
+    <h3>Shaxsiy ma’lumotlar</h3>
+    <input placeholder="Ism-familiya">
+    <input placeholder="+998 telefon raqam">
+    <button class="btn" onclick="alert('Demo rejimida')">Saqlash</button>
+  </div>
+
+  <h3>Mening bronlarim</h3>
+  <div id="myBookings">Hozircha bronlar mavjud emas.</div>
+
+</section>
+
+</main>
+
+<!-- BRON OYNASI -->
+<div class="modal" id="bookingModal">
+  <div class="modal-content">
+    <h2>Sayohatga yozilish</h2>
+    <form id="bookingForm">
+      <input id="selectedTrip" readonly>
+      <input id="customerName" required placeholder="Ism-familiya">
+      <input id="customerPhone" required placeholder="+998 telefon raqam">
+      <select id="people">
+        <option value="1">1 kishi</option>
+        <option value="2">2 kishi</option>
+        <option value="3">3 kishi</option>
+        <option value="4">4 kishi</option>
+      </select>
+      <button class="btn" type="submit">Bron so‘rovini yuborish</button>
+      <button class="vote" type="button" onclick="closeBooking()">Yopish</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const trips = [
+  {
+    name:"Chimyon va Charvoq",
+    date:"15-noyabr",
+    price:250000,
+    image:"https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600"
+  },
+  {
+    name:"Zomin sayohati",
+    date:"16-noyabr",
+    price:300000,
+    image:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600"
+  },
+  {
+    name:"Samarqand safari",
+    date:"22-noyabr",
+    price:280000,
+    image:"https://images.unsplash.com/photo-1548013146-72479768bada?w=600"
+  }
+];
+
+const products = [
+  {
+    name:"Sayohat ryukzagi",
+    price:320000,
+    image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600"
+  },
+  {
+    name:"Termos",
+    price:125000,
+    image:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600"
+  },
+  {
+    name:"Tog‘ kurtkasi",
+    price:450000,
+    image:"https://images.unsplash.com/photo-1544923246-77307dd654cb?w=600"
+  }
+];
+
+let offers = JSON.parse(localStorage.getItem("offers") || "[]");
+let bookings = JSON.parse(localStorage.getItem("bookings") || "[]");
+
+function showPage(id, button) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll(".nav button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  if(button) button.classList.add("active");
+}
+
+function money(price) {
+  return new Intl.NumberFormat("uz-UZ").format(price) + " so‘m";
+}
+
+function tripCard(trip) {
+  return `
+    <div class="card">
+      <img src="${trip.image}">
+      <div class="card-content">
+        <h3>${trip.name}</h3>
+        <p>📅 ${trip.date}</p>
+        <p class="price">${money(trip.price)}</p>
+        <button class="btn" onclick="booking('${trip.name}')">
+          Joy band qilish
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+document.getElementById("homeTrips").innerHTML =
+  trips.map(tripCard).join("");
+
+document.getElementById("tripList").innerHTML =
+  trips.map(tripCard).join("");
+
+document.getElementById("products").innerHTML =
+  products.map(product => `
+    <div class="card">
+      <img src="${product.image}">
+      <div class="card-content">
+        <h3>${product.name}</h3>
+        <p class="price">${money(product.price)}</p>
+        <button class="btn" onclick="alert('Mahsulot savatchaga qo‘shildi')">
+          Savatga qo‘shish
+        </button>
+      </div>
+    </div>
+  `).join("");
+
+function booking(name) {
+  document.getElementById("selectedTrip").value = name;
+  document.getElementById("bookingModal").classList.add("show");
+}
+
+function closeBooking() {
+  document.getElementById("bookingModal").classList.remove("show");
+}
+
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const bookingData = {
+    trip: document.getElementById("selectedTrip").value,
+    name: document.getElementById("customerName").value,
+    phone: document.getElementById("customerPhone").value,
+    people: document.getElementById("people").value
+  };
+
+  bookings.push(bookingData);
+
+  localStorage.setItem("bookings", JSON.stringify(bookings));
+
+  document.getElementById("myBookings").innerHTML =
+    bookings.map(item => `
+      <div class="form-box">
+        <b>${item.trip}</b>
+        <p>${item.name} · ${item.phone}</p>
+        <p>Qatnashchilar: ${item.people}</p>
+      </div>
+    `).join("");
+
+  this.reset();
+  closeBooking();
+
+  alert("Bron so‘rovingiz saqlandi!");
+});
+
+function addOffer() {
+  const name = document.getElementById("offerName").value.trim();
+  const desc = document.getElementById("offerDesc").value.trim();
+
+  if(!name || !desc) {
+    alert("Barcha maydonlarni to‘ldiring!");
+    return;
+  }
+
+  offers.push({name, desc, votes:0});
+
+  localStorage.setItem("offers", JSON.stringify(offers));
+
+  document.getElementById("offerName").value = "";
+  document.getElementById("offerDesc").value = "";
+
+  renderOffers();
+}
+
+function vote(index) {
+  offers[index].votes++;
+
+  localStorage.setItem("offers", JSON.stringify(offers));
+
+  renderOffers();
+}
+
+function renderOffers() {
+  document.getElementById("offerList").innerHTML =
+    offers.map((offer,index) => `
+      <div class="offer">
+        <div>
+          <h3>${offer.name}</h3>
+          <p>${offer.desc}</p>
+        </div>
+        <button class="vote" onclick="vote(${index})">
+          ▲ ${offer.votes}
+        </button>
+      </div>
+    `).join("");
+}
+
+renderOffers();
+
+if(bookings.length) {
+  document.getElementById("myBookings").innerHTML =
+    bookings.map(item => `
+      <div class="form-box">
+        <b>${item.trip}</b>
+        <p>${item.name} · ${item.phone}</p>
+        <p>Qatnashchilar: ${item.people}</p>
+      </div>
+    `).join("");
+}
+</script>
+
+</body>
+</html>
